@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #FFF9F6;
+  --bg-tint: #FBE8EA;
+  --bg-card: #FFFFFF;
+  --primary: #D96B7D;
+  --primary-hover: #C8566A;
+  --accent: #C8925A;
+  --ink: #2A1E1B;
+  --ink-muted: #6C5A55;
+  --wine: #4A1C24;
+  --sage: #E9EFE6;
+  --matcha: #2F4F2F;
+}
+
+[data-theme="espresso"] {
+  --bg-canvas: #FAF4EC;
+  --bg-tint: #EFE3D3;
+  --primary: #C8925A;
+  --primary-hover: #B17C46;
+  --ink: #241610;
+  --wine: #3B241A;
+}
+
+[data-theme="matcha"] {
+  --bg-canvas: #FAF8F3;
+  --bg-tint: #E9EFE6;
+  --primary: #2F4F2F;
+  --primary-hover: #243D24;
+  --ink: #1F2A1F;
+  --wine: #3E5C34;
+}
+
+[data-theme="wine"] {
+  --bg-canvas: #FAF2F2;
+  --bg-tint: #F7E6E6;
+  --primary: #4A1C24;
+  --primary-hover: #38141A;
+  --ink: #2A161A;
+  --wine: #4A1C24;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.shimmer-surface {
+  background: linear-gradient(
+    90deg,
+    rgba(251, 232, 234, 0.55) 0%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(251, 232, 234, 0.55) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.36) 45%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.7s ease;
+}
+
+.btn-shimmer:hover::after {
+  transform: translateX(100%);
+}
+
+.wave-top {
+  clip-path: polygon(0 28px, 12% 10px, 28% 24px, 46% 6px, 64% 22px, 82% 8px, 100% 24px, 100% 100%, 0 100%);
+}
